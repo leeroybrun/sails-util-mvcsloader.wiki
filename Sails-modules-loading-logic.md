@@ -27,4 +27,22 @@ When the `controllers` hook is loaded, it :
 
 ### Models
 
+The loading logic is located in the `moduleloader` and [`orm`](https://github.com/balderdashy/sails/blob/0d2c2751f120d56135abdb90f465fb9782277011/lib/hooks/orm/index.js) hooks.
+
+1. load app models and adapters from filesystem with [`load-user-modules`](https://github.com/balderdashy/sails/blob/0d2c2751f120d56135abdb90f465fb9782277011/lib/hooks/orm/load-user-modules.js)
+    1. use moduleloader hook to loadModels (https://github.com/balderdashy/sails/blob/0d2c2751f120d56135abdb90f465fb9782277011/lib/hooks/orm/load-user-modules.js#L23)
+        1. load models from fs (https://github.com/balderdashy/sails/blob/3f465e3855a944e8adcf4996ddcc02d56454441b/lib/hooks/moduleloader/index.js#L279-L284)
+        2. load supplement files from fs (.attributes.json) (https://github.com/balderdashy/sails/blob/3f465e3855a944e8adcf4996ddcc02d56454441b/lib/hooks/moduleloader/index.js#L287-L292)
+        3. bind supplements to sails (???) (https://github.com/balderdashy/sails/blob/3f465e3855a944e8adcf4996ddcc02d56454441b/lib/hooks/moduleloader/index.js#L292)
+        4. merge models and supplements (https://github.com/balderdashy/sails/blob/3f465e3855a944e8adcf4996ddcc02d56454441b/lib/hooks/moduleloader/index.js#L294)
+    2. merge loaded models into sails.models (https://github.com/balderdashy/sails/blob/0d2c2751f120d56135abdb90f465fb9782277011/lib/hooks/orm/load-user-modules.js#L25)
+    3. use moduleloader hook to loadAdapters (https://github.com/balderdashy/sails/blob/0d2c2751f120d56135abdb90f465fb9782277011/lib/hooks/orm/load-user-modules.js#L37)
+        1. load adapters from fs (https://github.com/balderdashy/sails/blob/3f465e3855a944e8adcf4996ddcc02d56454441b/lib/hooks/moduleloader/index.js#L260-L264)
+        3. bind adapters to sails (https://github.com/balderdashy/sails/blob/3f465e3855a944e8adcf4996ddcc02d56454441b/lib/hooks/moduleloader/index.js#L265)
+    4. merge loaded adapters into sails.adapters (https://github.com/balderdashy/sails/blob/0d2c2751f120d56135abdb90f465fb9782277011/lib/hooks/orm/load-user-modules.js#L39)
+2. load any adapter for connections with "forceLoadAdapter" (???) (https://github.com/balderdashy/sails/blob/0d2c2751f120d56135abdb90f465fb9782277011/lib/hooks/orm/index.js#L90-L98)
+3. normalize models definitions and merge with defaults (https://github.com/balderdashy/sails/blob/0d2c2751f120d56135abdb90f465fb9782277011/lib/hooks/orm/index.js#L100-L102)
+4. check migration params (https://github.com/balderdashy/sails/blob/0d2c2751f120d56135abdb90f465fb9782277011/lib/hooks/orm/index.js#L109-L180)
+5. initialize orm (https://github.com/balderdashy/sails/blob/0d2c2751f120d56135abdb90f465fb9782277011/lib/hooks/orm/index.js#L198-L204)
+
 ### Services
